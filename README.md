@@ -65,6 +65,19 @@ server {
 
 API manzili `.env` dagi `VITE_API_URL` da (sir emas).
 
+## Vercel'ga joylash
+
+Bitta repo'dan ikkita Vercel loyihasi (Framework: Vite). `vercel.json` ikkalasiga ham ishlaydi: barcha yo'llar
+`index.html` ga (sahifa yangilanganda 404 chiqmaydi), `assets/` uzoq keshlanadi.
+
+| Loyiha | Build Command | Output Directory |
+|---|---|---|
+| Mini App | `npm run build:miniapp` | `dist/miniapp` |
+| Admin panel | `npm run build:admin` | `dist/admin` |
+
+Keyin backend `.env`ga Vercel manzillari: `WEBAPP_URL` (Mini App) va `ADMIN_PANEL_URL` (panel) — usiz CORS
+so'rovlarni to'xtatadi; BotFather'dagi Mini App manzili ham Vercel manzili bo'ladi.
+
 ## Boshqaruv paneli
 
 | Bo'lim | Kim | Nima bor |
