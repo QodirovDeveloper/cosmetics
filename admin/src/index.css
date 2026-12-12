@@ -1,0 +1,6 @@
+@import 'tailwindcss' source('..');
+@import '../../shared/theme.css';
+@source '../../shared';
+
+/* The panel is light only and scrolls normally (no app-like overscroll lock). */
+input[type='datetime-local'], input[type='date'] { min-height: 2.5rem; }

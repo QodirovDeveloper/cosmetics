@@ -1,0 +1,13 @@
+@import 'tailwindcss' source('..');
+@import '../../shared/theme.css';
+@source '../../shared';
+
+/* The Mini App's own parts of the look (mcosmetic.uz's layout: a floating bottom bar over the page). */
+:root { --tabbar: 88px; }
+
+/* the phone's bottom inset (home indicator), from the browser or from Telegram */
+@utility pb-safe { padding-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)); }
+/* room under a page for the floating bottom bar */
+@utility pb-tabs { padding-bottom: calc(var(--tabbar) + 16px + max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px))); }
+
+body { overscroll-behavior-y: none; }
