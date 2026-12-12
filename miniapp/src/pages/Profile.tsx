@@ -1,4 +1,4 @@
-import { ChevronRight, Heart, History, MapPin, Package, PenLine, Phone, Truck, Wallet, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Heart, History, MapPin, Package, PenLine, Phone, Wallet, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { formatPhone, mapLink } from '@shared/format'
@@ -66,10 +66,7 @@ export default function Profile() {
         </button>
       </nav>
 
-      <div className="flex flex-col gap-3 rounded-3xl bg-brand-soft p-4 text-sm">
-        <p className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-brand" />{t('aboutDeliveryText')}</p>
-        <p className="flex items-center gap-3"><Wallet className="size-5 shrink-0 text-brand" />{t('aboutPaymentText')}</p>
-      </div>
+      <p className="flex items-center gap-3 rounded-3xl bg-brand-soft p-4 text-sm"><Wallet className="size-5 shrink-0 text-brand" />{t('aboutPaymentText')}</p>
       <AccountSheet open={editing} mode="edit" onDone={() => setEditing(false)} onClose={() => setEditing(false)} />
     </div>
   )

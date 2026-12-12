@@ -3,10 +3,10 @@
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query'
 import { api, errorCode } from '@shared/api'
 import type { Cart, Order, OrderItem, OrderShort, ProductCard } from '@shared/types'
-import { t } from '../i18n'
 import { queryClient, usePaged } from '../lib/client'
 import { withAccount } from '../lib/session'
-import { showError, toast } from '../lib/toast'
+import { haptic } from '../lib/telegram'
+import { showError } from '../lib/toast'
 import { productQuery } from './catalog'
 
 export const useCart = (enabled: boolean) => useQuery({ queryKey: ['cart'], queryFn: () => api<Cart>('/cart'), enabled })
@@ -35,7 +35,8 @@ export const useRemoveLines = () =>
   useCartAction((variantIds: number[]) => api<Cart>('/cart/items', { method: 'DELETE', query: { variant_ids: variantIds } }))
 
 /** "+" on a product card. The card has no variant id, so the product (one colour only) is read first; it is cached,
- *  so opening its page afterwards is instant. Products with colours open their page instead. */
+ *  so opening its page afterwards is instant. Products with colours open their page instead. No message: the card
+ *  itself turns into a stepper and the cart button appears in the bottom bar. */
 export function useQuickAdd() {
   const setQty = useSetQty()
   return async (card: ProductCard) => {
@@ -44,7 +45,7 @@ export function useQuickAdd() {
       const variant = product.variants.find(v => v.stock > 0)
       if (!variant) return
       const line = queryClient.getQueryData<Cart>(['cart'])?.items.find(i => i.variant_id === variant.id)
-      setQty.mutate({ variantId: variant.id, quantity: (line?.quantity ?? 0) + 1 }, { onSuccess: () => toast(t('addedToCart')) })
+      setQty.mutate({ variantId: variant.id, quantity: (line?.quantity ?? 0) + 1 }, { onSuccess: () => haptic('success') })
     } catch (e) {
       showError(e)
     }

@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '@shared/api'
 import type { Media } from '@shared/types'
+import { BrandDialog, CategoryDialog, newBrand, newCategory, type BrandDraft, type CategoryDraft } from '../components/CatalogDialogs'
 import { DraftMedia, GalleryEditor } from '../components/GalleryEditor'
 import { areaClass, Button, Card, Field, inputClass, Loading, PageTitle, Toggle } from '../components/ui'
 import { DraftVariants, emptyVariant, toVariantInput, VariantsEditor, type DraftVariant } from '../components/VariantsEditor'
@@ -36,6 +38,9 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
   const [description, setDescription] = useState(product?.description ?? '')
   const [categoryId, setCategoryId] = useState(product?.category_id ? String(product.category_id) : '')
   const [brandId, setBrandId] = useState(product?.brand_id ? String(product.brand_id) : '')
+  /* "+" next to a select: a new category or brand, picked for this product once saved */
+  const [categoryDraft, setCategoryDraft] = useState<CategoryDraft | null>(null)
+  const [brandDraft, setBrandDraft] = useState<BrandDraft | null>(null)
   const [price, setPrice] = useState(product ? String(product.price) : '')
   const [oldPrice, setOldPrice] = useState(product?.old_price ? String(product.old_price) : '')
   const [active, setActive] = useState(product?.is_active ?? true)
@@ -98,16 +103,22 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
           <Card title="Turkum">
             <div className="flex flex-col gap-4">
               <Field label="Kategoriya">
-                <select value={categoryId} onChange={e => setCategoryId(e.target.value)} className={inputClass}>
-                  <option value="">Tanlang</option>
-                  {categoryTree(categories).map(c => <option key={c.id} value={c.id}>{'— '.repeat(c.depth)}{c.name}{c.is_active ? '' : ' (nofaol)'}</option>)}
-                </select>
+                <div className="flex gap-2">
+                  <select value={categoryId} onChange={e => setCategoryId(e.target.value)} className={`${inputClass} min-w-0 flex-1`}>
+                    <option value="">Tanlang</option>
+                    {categoryTree(categories).map(c => <option key={c.id} value={c.id}>{'— '.repeat(c.depth)}{c.name}{c.is_active ? '' : ' (nofaol)'}</option>)}
+                  </select>
+                  <Button kind="outline" aria-label="Yangi kategoriya" title="Yangi kategoriya" className="w-10 px-0" onClick={() => setCategoryDraft(newCategory())}><Plus className="size-4" /></Button>
+                </div>
               </Field>
               <Field label="Brend">
-                <select value={brandId} onChange={e => setBrandId(e.target.value)} className={inputClass}>
-                  <option value="">Tanlang</option>
-                  {brands.map(b => <option key={b.id} value={b.id}>{b.name}{b.is_active ? '' : ' (nofaol)'}</option>)}
-                </select>
+                <div className="flex gap-2">
+                  <select value={brandId} onChange={e => setBrandId(e.target.value)} className={`${inputClass} min-w-0 flex-1`}>
+                    <option value="">Tanlang</option>
+                    {brands.map(b => <option key={b.id} value={b.id}>{b.name}{b.is_active ? '' : ' (nofaol)'}</option>)}
+                  </select>
+                  <Button kind="outline" aria-label="Yangi brend" title="Yangi brend" className="w-10 px-0" onClick={() => setBrandDraft(newBrand())}><Plus className="size-4" /></Button>
+                </div>
               </Field>
             </div>
           </Card>
@@ -116,6 +127,8 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
           </Card>
         </div>
       </div>
+      <CategoryDialog draft={categoryDraft} onChange={setCategoryDraft} onSaved={c => setCategoryId(String(c.id))} />
+      <BrandDialog draft={brandDraft} onChange={setBrandDraft} onSaved={b => setBrandId(String(b.id))} />
     </>
   )
 }

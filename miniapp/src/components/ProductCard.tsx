@@ -1,22 +1,42 @@
-import { Plus } from 'lucide-react'
+import { Heart, Plus } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import type { ProductCard as Card } from '@shared/types'
-import { useQuickAdd } from '../api/shop'
+import { useLike } from '../api/catalog'
+import { useCart, useQuickAdd, useSetQty } from '../api/shop'
+import { useMe } from '../api/user'
 import { t } from '../i18n'
-import { Discount, Img, NewBadge, Price, Rating } from './ui'
+import { Discount, Img, NewBadge, Price, Rating, Stepper } from './ui'
 
-/** A product as on mcosmetic.uz: a white 24 px card, badges in the corner, name, rating, price and a round "+".
+/** A product as on mcosmetic.uz: a white 24 px card, badges and a heart in the corners, name, rating, price and a
+ *  round "+". Once it is in the cart the price row turns into a "− 1 +" stepper and the picture gets a pink back.
  *  `glass` is the small see-through card used over a collection's picture. The whole card opens the product. */
 export default function ProductCard({ p, glass = false }: { p: Card; glass?: boolean }) {
   const quickAdd = useQuickAdd()
+  const setQty = useSetQty()
+  const like = useLike()
   const navigate = useNavigate()
-  /* a product with colours needs one picked first, on its page */
+  const { data: me } = useMe()
+  const { data: cart } = useCart(!!me?.is_registered)
+  /* a product with colours needs one picked first, on its page, so only a one-colour product is counted here */
+  const line = p.variants_count === 1 ? cart?.items.find(i => i.product_id === p.id) : undefined
   const add = () => (p.variants_count > 1 ? navigate(`/product/${p.id}`) : quickAdd(p))
+
   const badges = (
-    <div className="absolute top-3 left-3 flex flex-col items-start gap-1">
+    <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
       {p.is_new && <NewBadge />}
       {p.discount_percent > 0 && <Discount percent={p.discount_percent} />}
     </div>
+  )
+  const heart = (
+    <button type="button" aria-label={t('like')} aria-pressed={p.is_liked} onClick={() => like.mutate({ id: p.id, liked: !p.is_liked })}
+      className={`absolute top-2 right-2 z-10 grid place-items-center rounded-full backdrop-blur-sm transition active:scale-90 ${glass ? 'size-7 bg-black/25' : 'size-8 bg-elevated/80'}`}>
+      <Heart className={`size-4 ${p.is_liked ? 'fill-brand-accent text-brand-accent' : ''}`} strokeWidth={1.8} />
+    </button>
+  )
+  const stepper = line && (
+    <Stepper value={line.quantity} max={Math.min(99, line.available_qty)} busy={setQty.isPending}
+      onChange={quantity => setQty.mutate({ variantId: line.variant_id, quantity })}
+      className={`relative z-10 w-full! rounded-full! ${glass ? 'border-white bg-white text-ink' : ''}`} />
   )
   const name = (
     <Link to={`/product/${p.id}`} className={`line-clamp-2 leading-4 font-medium after:absolute after:inset-0 ${glass ? 'text-xs' : 'text-sm'}`}>
@@ -30,11 +50,12 @@ export default function ProductCard({ p, glass = false }: { p: Card; glass?: boo
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-white/25 backdrop-blur-sm">
           <Img src={p.image} alt={p.name} className="size-full object-contain p-2" />
           {badges}
-          {p.in_stock && (
+          {heart}
+          {p.in_stock && (line ? <div className="absolute inset-x-1.5 bottom-1.5">{stepper}</div> : (
             <button type="button" aria-label={t('addToCart')} onClick={add} className="absolute right-2 bottom-2 z-10 grid size-7 place-items-center rounded-full bg-white text-brand shadow">
               <Plus className="size-4" />
             </button>
-          )}
+          ))}
         </div>
         <div className="mt-2">{name}</div>
         <div className="mt-1.5">
@@ -46,13 +67,14 @@ export default function ProductCard({ p, glass = false }: { p: Card; glass?: boo
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-edge bg-elevated">
-      <div className="relative aspect-square">
+      <div className={`relative m-1 aspect-square rounded-[20px] transition-colors duration-300 ${line ? 'bg-brand-soft' : ''}`}>
         <Img src={p.image} alt={p.name} className={`size-full object-contain py-3 ${p.in_stock ? '' : 'opacity-40'}`} />
         {badges}
+        {heart}
         {p.variants_count > 1 && (
-          <span className="absolute right-3 bottom-2 rounded-full bg-fill px-2 py-0.5 text-[10px] font-medium">{t('colorsCount', { n: p.variants_count })}</span>
+          <span className="absolute right-2 bottom-1 rounded-full bg-fill px-2 py-0.5 text-[10px] font-medium">{t('colorsCount', { n: p.variants_count })}</span>
         )}
-        {!p.in_stock && <span className="absolute inset-x-3 bottom-2 rounded-full bg-ink/75 py-1 text-center text-xs font-medium text-bg">{t('soldOut')}</span>}
+        {!p.in_stock && <span className="absolute inset-x-2 bottom-1 rounded-full bg-ink/75 py-1 text-center text-xs font-medium text-bg">{t('soldOut')}</span>}
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3">
         {name}
@@ -61,11 +83,15 @@ export default function ProductCard({ p, glass = false }: { p: Card; glass?: boo
           <span className="truncate">{p.brand.name}</span>
         </div>
         <div className="mt-auto flex items-end justify-between gap-1 pt-2">
-          <Price price={p.price} old={p.old_price} />
-          {p.in_stock && (
-            <button type="button" aria-label={t('addToCart')} onClick={add} className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-line transition active:scale-90">
-              <Plus className="size-5" strokeWidth={1.5} />
-            </button>
+          {stepper || (
+            <>
+              <Price price={p.price} old={p.old_price} />
+              {p.in_stock && (
+                <button type="button" aria-label={t('addToCart')} onClick={add} className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-line transition active:scale-90">
+                  <Plus className="size-5" strokeWidth={1.5} />
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>

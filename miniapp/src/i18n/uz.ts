@@ -22,7 +22,6 @@ const uz = {
   badgeNew: 'Yangi',
   soldOut: 'Tugagan',
   colorsCount: '{n} rang',
-  addedToCart: 'Savatga qoʻshildi',
   color: 'Rang',
   stockLeft: 'Omborda {n} ta qoldi',
   addToCart: 'Savatga',
@@ -90,7 +89,6 @@ const uz = {
   itemsTotal: 'Mahsulotlar ({n} ta)',
   discount: 'Chegirma',
   delivery: 'Yetkazib berish',
-  free: 'Bepul',
   total: 'Jami',
   checkout: 'Rasmiylashtirish',
   unavailable: 'Tugagan — buyurtmaga kirmaydi',
@@ -147,7 +145,6 @@ const uz = {
   searchesCleared: 'Qidiruv tarixi tozalandi',
   registerCta: 'Roʻyxatdan oʻting',
   registerCtaHint: 'Savat, sevimlilar va buyurtma uchun kerak — bir daqiqa vaqt oladi.',
-  aboutDeliveryText: 'Surxondaryo viloyati boʻylab — bepul',
   aboutPaymentText: 'Mahsulot qoʻlingizga yetganda: naqd yoki karta',
 
   // roʻyxatdan oʻtish

@@ -16,14 +16,13 @@ export const Row = ({ label, value, tone = '' }: { label: string; value: string;
   </div>
 )
 
-/** Items, discount, free delivery and a large total, as mcosmetic's order sum. */
+/** Items, discount and a large total, as mcosmetic's order sum. */
 export function Totals({ count, itemsTotal, discount, total, children }:
   { count: number; itemsTotal: number; discount: number; total: number; children?: ReactNode }) {
   return (
     <div className="flex flex-col gap-2.5">
       <Row label={t('itemsTotal', { n: count })} value={money(itemsTotal)} />
       {discount > 0 && <Row label={t('discount')} value={`−${money(discount)}`} tone="text-ok" />}
-      <Row label={t('delivery')} value={t('free')} tone="text-ok" />
       <div className="flex items-end justify-between gap-4 pt-1">
         <span className="text-[22px] leading-7 font-semibold">{t('total')}</span>
         <span className="text-[22px] leading-7 font-semibold whitespace-nowrap">{money(total)}</span>
