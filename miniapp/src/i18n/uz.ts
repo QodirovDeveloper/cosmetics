@@ -29,7 +29,7 @@ const uz = {
   readMore: 'Batafsil',
   readLess: 'Qisqartirish',
   similar: 'Oʻxshash mahsulotlar',
-  deliveryFree: 'Surxondaryo boʻylab bepul yetkazib berish',
+  deliveryArea: 'Oʻzbekiston boʻylab yetkazib berish',
   payOnDelivery: 'Toʻlov mahsulot qoʻlingizga yetganda: naqd yoki karta',
   share: 'Ulashish',
   like: 'Sevimlilarga',

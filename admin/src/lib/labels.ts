@@ -34,4 +34,4 @@ export const BROADCAST: Record<BroadcastStatus, { label: string; tone: string }>
 }
 
 /** The admin's reasons when cancelling (the Telegram group offers the same kind of ready answers). */
-export const CANCEL_REASONS = ['Mijoz bekor qildi', 'Mijoz telefonni koʻtarmadi', 'Mahsulot qolmadi', 'Manzil Surxondaryodan tashqarida', 'Takroriy buyurtma']
+export const CANCEL_REASONS = ['Mijoz bekor qildi', 'Mijoz telefonni koʻtarmadi', 'Mahsulot qolmadi', 'Manzilga yetkazib boʻlmaydi', 'Takroriy buyurtma']

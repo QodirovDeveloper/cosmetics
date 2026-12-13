@@ -55,9 +55,10 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
     !body.name ? 'Nomini kiriting' :
     !body.category_id || !body.brand_id ? 'Kategoriya va brendni tanlang' :
     !(body.price > 0) ? 'Narxni kiriting' :
+    !product && variants.some(v => v.stock === '') ? 'Mahsulot sonini kiriting (masalan, 200)' :
     body.old_price !== null && !(body.old_price > body.price) ? 'Eski narx joriy narxdan katta boʻlsin (chegirma uchun)' :
     !product && !media.length ? 'Kamida bitta rasm yoki video yuklang' :
-    !product && variants.length > 1 && variants.some(v => !v.color.trim()) ? 'Bir nechta rang boʻlsa, har birining nomini yozing' : ''
+    !product && variants.length > 1 && variants.some(v => !v.color.trim()) ? 'Bir nechta qator boʻlsa, har biriga rang nomini yozing (ortiqcha qatorni oʻchiring)' : ''
 
   const create = useAction(
     () => api<AdminProduct>('/admin/products', { body: { ...body, variants: variants.map(toVariantInput), media_ids: media.map(m => m.id) } }),
@@ -84,7 +85,7 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
               <Field label="Tavsif (ixtiyoriy)"><textarea rows={6} value={description} onChange={e => setDescription(e.target.value)} maxLength={10000} className={areaClass} /></Field>
             </div>
           </Card>
-          <Card title="Ranglar va qoldiq">
+          <Card title="Soni va ranglar">
             {product ? <VariantsEditor product={product} /> : <DraftVariants value={variants} onChange={setVariants} />}
           </Card>
           <Card title="Rasm va video" actions={<span className="text-xs text-muted">Rasm ≤ 15 MB · video ≤ 500 MB, ≤ 10 daqiqa, 3 tagacha</span>}>

@@ -76,7 +76,7 @@ export default function Product() {
             {tab === 'reviews' && <ReviewsTab product={p} />}
             {tab === 'delivery' && (
               <div className="flex flex-col gap-3 text-sm">
-                <p className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-brand" />{t('deliveryFree')}</p>
+                <p className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-brand" />{t('deliveryArea')}</p>
                 <p className="flex items-center gap-3"><Wallet className="size-5 shrink-0 text-brand" />{t('payOnDelivery')}</p>
               </div>
             )}
