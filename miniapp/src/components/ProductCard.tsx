@@ -67,12 +67,13 @@ export default function ProductCard({ p, glass = false }: { p: Card; glass?: boo
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-edge bg-elevated">
-      <div className={`relative m-1 aspect-square rounded-[20px] transition-colors duration-300 ${line ? 'bg-brand-soft' : ''}`}>
+      {/* overflow-hidden keeps the box square: without it a tall photo stretches the box, the card and its row */}
+      <div className={`relative m-1 aspect-square overflow-hidden rounded-[20px] transition-colors duration-300 ${line ? 'bg-brand-soft' : ''}`}>
         <Img src={p.image} alt={p.name} className={`size-full object-contain py-3 ${p.in_stock ? '' : 'opacity-40'}`} />
         {badges}
         {heart}
         {p.variants_count > 1 && (
-          <span className="absolute right-2 bottom-1 rounded-full bg-fill px-2 py-0.5 text-[10px] font-medium">{t('colorsCount', { n: p.variants_count })}</span>
+          <span className="absolute right-2 bottom-1 rounded-full bg-elevated px-2 py-0.5 text-[10px] font-medium shadow-sm">{t('colorsCount', { n: p.variants_count })}</span>
         )}
         {!p.in_stock && <span className="absolute inset-x-2 bottom-1 rounded-full bg-ink/75 py-1 text-center text-xs font-medium text-bg">{t('soldOut')}</span>}
       </div>
