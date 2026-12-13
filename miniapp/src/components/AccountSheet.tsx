@@ -4,7 +4,7 @@
 import { Phone } from 'lucide-react'
 import { lazy, Suspense, useState, type FormEvent } from 'react'
 import { errorCode } from '@shared/api'
-import { formatPhone, toE164 } from '@shared/format'
+import { formatPhone, maskPhone, toE164 } from '@shared/format'
 import type { LatLng, Me } from '@shared/types'
 import { reloadMe, useMe, useUpdateMe } from '../api/user'
 import { t } from '../i18n'
@@ -57,7 +57,7 @@ type Errors = Partial<Record<'name' | 'phone2' | 'place', string>>
 
 function ProfileForm({ me, mode, onDone }: { me: Me; mode: 'register' | 'edit'; onDone: () => void }) {
   const [name, setName] = useState(me.full_name)
-  const [phone2, setPhone2] = useState(me.phone2 ? formatPhone(me.phone2) : '+998 ')
+  const [phone2, setPhone2] = useState(me.phone2 ? maskPhone(me.phone2) : '')
   const [place, setPlace] = useState<LatLng | null>(me.location)
   const [errors, setErrors] = useState<Errors>({})
   const update = useUpdateMe()
@@ -94,7 +94,11 @@ function ProfileForm({ me, mode, onDone }: { me: Me; mode: 'register' | 'edit'; 
         <input value={name} onChange={e => setName(e.target.value)} maxLength={128} autoComplete="name" className={inputClass} />
       </Field>
       <Field label={t('phone2')} hint={t('phone2Hint')} error={errors.phone2}>
-        <input value={phone2} onChange={e => setPhone2(e.target.value)} inputMode="tel" autoComplete="tel" maxLength={19} className={inputClass} />
+        {/* "+998" stays put; only the 9 digits after it can be typed */}
+        <div className="relative">
+          <span className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2">+998</span>
+          <input value={phone2} onChange={e => setPhone2(maskPhone(e.target.value))} inputMode="numeric" autoComplete="tel-national" placeholder="90 123 45 67" className={`${inputClass} pl-16!`} />
+        </div>
       </Field>
       <Field label={t('address')} hint={t('locationHint')} error={errors.place} as="div">
         <Suspense fallback={<Skeleton className="h-64" />}>

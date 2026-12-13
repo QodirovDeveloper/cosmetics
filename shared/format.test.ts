@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { formatDate, formatNumber, formatPhone, formatTime, fromLocalInput, mapLink, parseTime, tashkentDay, toE164, toLocalInput } from './format'
+import { formatDate, formatNumber, formatPhone, formatTime, fromLocalInput, mapLink, maskPhone, parseTime, tashkentDay, toE164, toLocalInput } from './format'
 
 /* Intl puts a no-break space between thousands; compare with plain spaces. */
 const plain = (s: string) => s.replace(/\s/g, ' ')
@@ -58,7 +58,18 @@ describe('phones', () => {
 
   it('accepts what people type and refuses non-Uzbek numbers', () => {
     for (const typed of ['90 123 45 67', '+998 90 123-45-67', '998901234567', '(90) 1234567']) expect(toE164(typed)).toBe('+998901234567')
-    for (const typed of ['', '12345', '+7 912 345 67 89', '90 123 45 6']) expect(toE164(typed)).toBeNull()
+    for (const typed of ['', '12345', '+7 912 345 67 89', '90 123 45 6', '90 123 45 678', '+998 90 123 45 678', '01 234 56 78']) expect(toE164(typed)).toBeNull()
+  })
+
+  it('keeps a phone field to 9 digits after +998, grouped', () => {
+    expect(maskPhone('9')).toBe('9')
+    expect(maskPhone('901234')).toBe('90 123 4')
+    expect(maskPhone('90 123 45 67')).toBe('90 123 45 67')
+    expect(maskPhone('90 123 45 678')).toBe('90 123 45 67')
+    expect(maskPhone('+998 90 123 45 67')).toBe('90 123 45 67')
+    expect(maskPhone('998 99 812 34 56')).toBe('99 812 34 56')
+    expect(maskPhone('99 812 34 567')).toBe('99 812 34 56')
+    expect(maskPhone('abc')).toBe('')
   })
 })
 

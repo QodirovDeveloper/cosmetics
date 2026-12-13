@@ -40,7 +40,17 @@ export const formatPhone = (phone: string) => phone.replace(/^\+998(\d{2})(\d{3}
 export function toE164(input: string): string | null {
   const digits = input.replace(/\D/g, '')
   const local = digits.length === 12 && digits.startsWith('998') ? digits.slice(3) : digits
-  return /^\d{9}$/.test(local) ? `+998${local}` : null
+  /* 9 digits after +998; Uzbek operator and city codes never start with 0 or 1 */
+  return /^[2-9]\d{8}$/.test(local) ? `+998${local}` : null
+}
+
+/** A phone field holds the digits after a fixed "+998": at most 9, grouped as they are typed ("90 123 45 67").
+ *  A pasted full number ("+998 90 …", "998…") loses its country code; anything past 9 digits is dropped. */
+export function maskPhone(input: string): string {
+  let digits = input.replace(/\D/g, '')
+  if (digits.length >= 12 && digits.startsWith('998')) digits = digits.slice(3)
+  digits = digits.slice(0, 9)
+  return [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 7), digits.slice(7)].filter(Boolean).join(' ')
 }
 
 export const mapLink = ({ latitude, longitude }: { latitude: number; longitude: number }) =>
