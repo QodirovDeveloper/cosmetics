@@ -44,7 +44,7 @@ export default function Collections() {
                 {!c.is_active && <Badge tone="bg-fill text-muted">Nofaol</Badge>}
                 <Button kind="outline" small onClick={() => { setIds(c.product_ids); setPicking(c) }}><ListOrdered className="size-4" />Mahsulotlar</Button>
                 <Button kind="ghost" small aria-label="Tahrirlash" onClick={() => setDraft(c)}><Pencil className="size-4" /></Button>
-                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${c.title}» oʻchirilsinmi?`) && remove.mutate(c.id)}><Trash2 className="size-4" /></Button>
+                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${c.title}» oʻchirilsinmi? Mahsulotlar oʻchmaydi; toʻplamga bogʻlangan banner havolasiz qoladi.`) && remove.mutate(c.id)}><Trash2 className="size-4" /></Button>
               </li>
             ))}
           </ul>

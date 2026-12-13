@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Plus } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api } from '@shared/api'
@@ -8,7 +8,7 @@ import { BrandDialog, CategoryDialog, newBrand, newCategory, type BrandDraft, ty
 import { DraftMedia, GalleryEditor } from '../components/GalleryEditor'
 import { areaClass, Button, Card, Field, inputClass, Loading, PageTitle, Toggle } from '../components/ui'
 import { DraftVariants, emptyVariant, toVariantInput, VariantsEditor, type DraftVariant } from '../components/VariantsEditor'
-import { categoryTree, useAction, useBrands, useCategories } from '../lib/client'
+import { categoryTree, useAction, useBrands, useCategories, useRemoveProduct } from '../lib/client'
 import type { AdminProduct, ProductInput } from '../types'
 
 /** /products/new and /products/:id. A new product needs at least one colour row and one picture or video; after
@@ -65,12 +65,18 @@ function ProductForm({ product }: { product: AdminProduct | null }) {
     ['products'], 'Mahsulot yaratildi',
   )
   const update = useAction(() => api<AdminProduct>(`/admin/products/${product?.id}`, { method: 'PATCH', body }), ['product', 'products'], 'Saqlandi')
+  const remove = useRemoveProduct()
   const save = () => (product ? update.mutate(undefined) : create.mutate(undefined, { onSuccess: p => navigate(`/products/${p.id}`, { replace: true }) }))
   const discount = body.old_price && body.old_price > body.price ? Math.floor(((body.old_price - body.price) * 100) / body.old_price) : 0
 
   return (
     <>
       <PageTitle title={product ? product.name : 'Yangi mahsulot'}>
+        {product && (
+          <Button kind="danger" loading={remove.isPending} onClick={() => remove.mutate({ id: product.id, name: product.name }, { onSuccess: r => r === 'deleted' && navigate('/products', { replace: true }) })}>
+            <Trash2 className="size-4" />Oʻchirish
+          </Button>
+        )}
         <Button kind="outline" onClick={() => navigate('/products')}>Roʻyxatga</Button>
         <Button loading={create.isPending || update.isPending} disabled={!!problem} title={problem} onClick={save}>Saqlash</Button>
       </PageTitle>

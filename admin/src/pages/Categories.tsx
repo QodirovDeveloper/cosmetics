@@ -28,7 +28,7 @@ export default function Categories() {
                 </div>
                 {!c.is_active && <Badge tone="bg-fill text-muted">Nofaol</Badge>}
                 <Button kind="ghost" small aria-label="Tahrirlash" onClick={() => setDraft(editCategory(c))}><Pencil className="size-4" /></Button>
-                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${c.name}» oʻchirilsinmi?`) && remove.mutate(c.id)}><Trash2 className="size-4" /></Button>
+                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${c.name}» oʻchirilsinmi? Faqat boʻsh kategoriya oʻchadi: mahsuloti va ichki kategoriyasi boʻlmasa.`) && remove.mutate(c.id)}><Trash2 className="size-4" /></Button>
               </li>
             ))}
           </ul>

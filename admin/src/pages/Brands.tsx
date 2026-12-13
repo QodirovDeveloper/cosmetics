@@ -25,7 +25,7 @@ export default function Brands() {
                   {!b.is_active && <Badge tone="bg-fill text-muted">Nofaol</Badge>}
                 </div>
                 <Button kind="ghost" small aria-label="Tahrirlash" onClick={() => setDraft(editBrand(b))}><Pencil className="size-4" /></Button>
-                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${b.name}» oʻchirilsinmi?`) && remove.mutate(b.id)}><Trash2 className="size-4" /></Button>
+                <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm(`«${b.name}» oʻchirilsinmi? Faqat mahsuloti yoʻq brend oʻchadi, logotipi ham oʻchadi.`) && remove.mutate(b.id)}><Trash2 className="size-4" /></Button>
               </div>
             ))}
           </div>

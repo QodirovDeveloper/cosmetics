@@ -57,7 +57,7 @@ export default function Banners() {
                   {!b.is_active && <Badge tone="bg-fill text-muted">Nofaol</Badge>}
                   <div className="mt-auto flex gap-1">
                     <Button kind="ghost" small aria-label="Tahrirlash" onClick={() => setDraft(b)}><Pencil className="size-4" /></Button>
-                    <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm('Banner oʻchirilsinmi?') && remove.mutate(b.id)}><Trash2 className="size-4" /></Button>
+                    <Button kind="ghost" small aria-label="Oʻchirish" onClick={() => window.confirm('Banner oʻchirilsinmi? Rasmi ham oʻchadi.') && remove.mutate(b.id)}><Trash2 className="size-4" /></Button>
                   </div>
                 </div>
               </div>

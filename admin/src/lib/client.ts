@@ -1,7 +1,7 @@
 /* Server data in TanStack Query's cache. Tables read one page at a time (usePage); every change goes through
    useAction, which shows the result and refreshes what it touched. */
 import { keepPreviousData, QueryClient, useMutation, useQuery } from '@tanstack/react-query'
-import { api, ApiError, type Query } from '@shared/api'
+import { api, ApiError, errorCode, type Query } from '@shared/api'
 import type { Page } from '@shared/types'
 import type { AdminBrand, Category } from '../types'
 import { showError, toast } from './toast'
@@ -37,6 +37,33 @@ export function useAction<V, R = unknown>(run: (value: V) => Promise<R>, refresh
     onSuccess: () => {
       for (const key of refresh) void queryClient.invalidateQueries({ queryKey: [key] })
       if (done) toast(done)
+    },
+    onError: showError,
+  })
+}
+
+/** Deletes a product that was never ordered (with its pictures and videos). One that was ordered cannot be deleted
+ *  (409 has_orders), so switching it off is offered instead. Resolves to what happened, or null when cancelled. */
+export function useRemoveProduct() {
+  return useMutation({
+    mutationFn: async ({ id, name }: { id: number; name: string }) => {
+      if (!window.confirm(`«${name}» oʻchirilsinmi? Rasm va videolari ham oʻchadi, qaytarib boʻlmaydi.`)) return null
+      try {
+        await api(`/admin/products/${id}`, { method: 'DELETE' })
+        return 'deleted' as const
+      } catch (e) {
+        if (errorCode(e) !== 'has_orders') throw e
+        if (!window.confirm('Bu mahsulot buyurtmalarda bor, uni oʻchirib boʻlmaydi. Oʻrniga nofaol qilinsinmi? Mijozlarga koʻrinmay qoladi.')) return null
+        await api(`/admin/products/${id}`, { method: 'PATCH', body: { is_active: false } })
+        return 'hidden' as const
+      }
+    },
+    onSuccess: (result, { id }) => {
+      if (!result) return
+      if (result === 'deleted') queryClient.removeQueries({ queryKey: ['product', id] })
+      else void queryClient.invalidateQueries({ queryKey: ['product', id] })
+      void queryClient.invalidateQueries({ queryKey: ['products'] })
+      toast(result === 'deleted' ? 'Oʻchirildi' : 'Nofaol qilindi')
     },
     onError: showError,
   })

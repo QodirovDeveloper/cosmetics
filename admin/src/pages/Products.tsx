@@ -1,12 +1,12 @@
-import { Package, Plus } from 'lucide-react'
+import { Package, Plus, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { Badge, Card, Empty, inputClass, Loading, PageTitle, Pagination, SearchInput, Table, TD } from '../components/ui'
-import { categoryTree, useBrands, useCategories, usePage } from '../lib/client'
+import { Badge, Button, Card, Empty, inputClass, Loading, PageTitle, Pagination, SearchInput, Table, TD } from '../components/ui'
+import { categoryTree, useBrands, useCategories, usePage, useRemoveProduct } from '../lib/client'
 import { sum } from '../lib/labels'
 import type { AdminProductRow } from '../types'
 
-/** All products, inactive ones too (FRONTEND.md, task 12); a row opens the editor. Products are never deleted,
- *  only switched off. */
+/** All products, inactive ones too (FRONTEND.md, task 12); a row opens the editor. A product that was never ordered
+ *  can be deleted; one with orders can only be switched off. */
 export default function Products() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
@@ -22,6 +22,7 @@ export default function Products() {
   }, page)
   const set = (key: string, value: string) => setParams(prev => { const n = new URLSearchParams(prev); if (value) n.set(key, value); else n.delete(key); if (key !== 'page') n.delete('page'); return n }, { replace: true })
   const categoryName = (id: number) => categories.find(c => c.id === id)?.name ?? '—'
+  const remove = useRemoveProduct()
 
   return (
     <>
@@ -46,7 +47,7 @@ export default function Products() {
           </select>
         </div>
         {list.isPending ? <Loading /> : !list.data?.items.length ? <Empty icon={Package} text="Mahsulot topilmadi" /> : (
-          <Table head={['', 'Mahsulot', 'Kategoriya', 'Narx', 'Holat']}>
+          <Table head={['', 'Mahsulot', 'Kategoriya', 'Narx', 'Holat', '']}>
             {list.data.items.map(p => (
               <tr key={p.id} onClick={() => navigate(`/products/${p.id}`)} className={`cursor-pointer ${p.is_active ? '' : 'opacity-60'}`}>
                 <td className={`${TD} w-16`}>{p.image ? <img src={p.image} alt="" className="size-12 rounded-xl bg-fill object-contain" /> : <span className="block size-12 rounded-xl bg-fill" />}</td>
@@ -64,6 +65,9 @@ export default function Products() {
                     {p.is_active ? <Badge tone="bg-ok-soft text-ok">Faol</Badge> : <Badge tone="bg-fill text-muted">Nofaol</Badge>}
                     {!p.in_stock && <Badge tone="bg-danger-soft text-danger">Tugagan</Badge>}
                   </div>
+                </td>
+                <td className={`${TD} w-12`} onClick={e => e.stopPropagation()}>
+                  <Button kind="ghost" small aria-label="Oʻchirish" title="Oʻchirish" disabled={remove.isPending} onClick={() => remove.mutate({ id: p.id, name: p.name })}><Trash2 className="size-4" /></Button>
                 </td>
               </tr>
             ))}
