@@ -41,7 +41,7 @@ const webApp = window.Telegram?.WebApp
 export const tg: TgWebApp | null = webApp?.initData ? webApp : null
 export const atLeast = (version: string) => Boolean(tg?.isVersionAtLeast(version))
 
-export const BOT: string = import.meta.env.VITE_BOT || 'korea_cosmeticsbot'
+export const BOT: string = import.meta.env.VITE_BOT || 'KoreaCosmeticsTermizBot'
 export const botLink = (start?: string) => `https://t.me/${BOT}${start ? `?start=${start}` : ''}`
 export const productLink = (id: number) => `https://t.me/${BOT}?startapp=p_${id}`
 /** p_12, o_1024 or checkout: from a t.me/<bot>?startapp= link, or ?start= when the bot's button opened the app */

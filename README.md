@@ -61,7 +61,7 @@ server {
 
 3. Backend `.env`: `WEBAPP_URL=https://shop.cosmetics.memortech.uz`, `ADMIN_PANEL_URL=https://admin.cosmetics.memortech.uz`
    (CORS; botdagi "🛍 Do'konni ochish" tugmasi; guruhdagi buyurtma havolasi panelning `/orders/{id}` sahifasini ochadi).
-4. BotFather → Bot Settings → Configure Mini App: Mini App manzili (`t.me/korea_cosmeticsbot?startapp=p_12` uchun).
+4. BotFather → Bot Settings → Configure Mini App: Mini App manzili (`t.me/KoreaCosmeticsTermizBot?startapp=p_12` uchun).
 
 API manzili `.env` dagi `VITE_API_URL` da (sir emas).
 
