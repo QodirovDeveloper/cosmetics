@@ -4,10 +4,12 @@ import type { Banner, Home as HomeData, ProductQuery } from '@shared/types'
 import { useCategories, useHome, useProducts } from '../api/catalog'
 import { CategoryImage } from '../components/CatalogParts'
 import { Logo } from '@shared/Logo'
+import { MadeBy } from '@shared/MadeBy'
 import { ProductGrid, ProductRail } from '../components/ProductGrid'
 import { Chip, Countdown, Img, SectionHead, Skeleton } from '../components/ui'
 import { t, type TKey } from '../i18n'
 import { bannerUrl, listUrl } from '../lib/params'
+import { openLink } from '../lib/telegram'
 
 type HomeCollection = HomeData['collections'][number]
 
@@ -50,6 +52,8 @@ export default function Home() {
         </div>
         <ProductGrid list={top} />
       </section>
+      {/* under the last product: the list loads more while scrolling */}
+      {!top.isPending && !top.hasNextPage && <MadeBy open={openLink} />}
     </div>
   )
 }

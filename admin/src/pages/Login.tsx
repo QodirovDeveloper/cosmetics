@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { LogoBadge } from '@shared/Logo'
+import { MadeBy } from '@shared/MadeBy'
 import { Button, Field, inputClass } from '../components/ui'
 import { login, useStaff } from '../lib/auth'
 
@@ -29,7 +30,7 @@ export default function Login() {
   }
 
   return (
-    <div className="grid min-h-dvh place-items-center bg-[#f7f6f7] p-4">
+    <div className="grid min-h-dvh grid-rows-[1fr_auto] place-items-center gap-4 bg-[#f7f6f7] p-4">
       <form onSubmit={submit} className="flex w-full max-w-sm flex-col gap-4 rounded-3xl bg-elevated p-8 shadow-float">
         <div className="flex justify-center"><LogoBadge size={128} /></div>
         <h1 className="text-center text-xl font-semibold">Boshqaruv paneli</h1>
@@ -42,6 +43,7 @@ export default function Login() {
         {error && <p className="rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
         <Button type="submit" loading={busy} className="mt-1">Kirish</Button>
       </form>
+      <MadeBy />
     </div>
   )
 }

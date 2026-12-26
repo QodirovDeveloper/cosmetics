@@ -5,6 +5,7 @@ import { formatPhone, mapLink } from '@shared/format'
 import { useClearSearches, useMe } from '../api/user'
 import AccountSheet from '../components/AccountSheet'
 import { LogoBadge } from '@shared/Logo'
+import { MadeBy } from '@shared/MadeBy'
 import { Button } from '../components/ui'
 import { t } from '../i18n'
 import { withAccount } from '../lib/session'
@@ -20,14 +21,17 @@ export default function Profile() {
 
   if (!me?.is_registered) {
     return (
-      <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 px-8 text-center">
-        <LogoBadge size={140} />
-        <h1 className="mt-2 text-[32px] leading-9 font-medium">{t('authTitle')}</h1>
-        <p className="text-sm text-muted">{me ? t('authText') : t('guestNote')}</p>
-        <Button size="lg" className="mt-2 w-full" onClick={() => (me ? withAccount(async () => undefined).catch(showError) : openBot())}>
-          {me ? t('regSubmit') : t('openBot')}
-        </Button>
-      </div>
+      <>
+        <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 px-8 text-center">
+          <LogoBadge size={140} />
+          <h1 className="mt-2 text-[32px] leading-9 font-medium">{t('authTitle')}</h1>
+          <p className="text-sm text-muted">{me ? t('authText') : t('guestNote')}</p>
+          <Button size="lg" className="mt-2 w-full" onClick={() => (me ? withAccount(async () => undefined).catch(showError) : openBot())}>
+            {me ? t('regSubmit') : t('openBot')}
+          </Button>
+        </div>
+        <MadeBy open={openLink} />
+      </>
     )
   }
 
@@ -70,6 +74,7 @@ export default function Profile() {
         <p className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-brand" />{t('deliveryArea')}</p>
         <p className="flex items-center gap-3"><Wallet className="size-5 shrink-0 text-brand" />{t('aboutPaymentText')}</p>
       </div>
+      <MadeBy open={openLink} />
       <AccountSheet open={editing} mode="edit" onDone={() => setEditing(false)} onClose={() => setEditing(false)} />
     </div>
   )

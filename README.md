@@ -11,7 +11,8 @@ chizilgan; asl fayli (SVG yoki katta PNG) bo'lsa, shu bilan almashtiriladi.
 
 ```
 shared/        ikkala ilova uchun: api.ts (so'rov, xato), types.ts, format.ts (pul, sana, telefon),
-               store.ts, theme.css (ranglar, shrift), Logo.tsx, ErrorScreen.tsx (xato ekrani)
+               store.ts, theme.css (ranglar, shrift), Logo.tsx, ErrorScreen.tsx (xato ekrani),
+               MadeBy.tsx ("Designed & Developed by Memor Tech" yozuvi)
 miniapp/       Telegram Mini App (faqat o'zbekcha)
   src/api/       TanStack Query hook'lari: catalog, shop (savat, buyurtma), user
   src/lib/       telegram.ts (WebApp), session.ts (kirish, ro'yxatdan o'tish), client.ts (kesh), params.ts

@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { api } from '@shared/api'
 import { Logo } from '@shared/Logo'
+import { MadeBy } from '@shared/MadeBy'
 import { logout, useStaff } from '../lib/auth'
 import { ROLE } from '../lib/labels'
 import { toasts } from '../lib/toast'
@@ -84,6 +85,7 @@ export default function Layout() {
       </div>
       <SideButton icon={KeyRound} label="Parolni almashtirish" onClick={() => setPassword(true)} />
       <SideButton icon={LogOut} label="Chiqish" onClick={logout} />
+      <MadeBy className="pt-1 text-[11px]" />
     </div>
   )
 
